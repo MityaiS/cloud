@@ -1,6 +1,6 @@
 from sqlalchemy.ext.asyncio import AsyncSession 
 from sqlalchemy import select
-from app.database.models import User 
+from src.app.database.models import User 
 
 class UserRepository: 
     def __init__(self, db:AsyncSession): 

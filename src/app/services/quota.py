@@ -1,4 +1,4 @@
-from app.repositories.quota import QuotaRepository
+from src.app.repositories.quota import QuotaRepository
 
 class QuotaService:
     def __init__(self, repo:QuotaRepository):

@@ -1,7 +1,7 @@
 from sqlalchemy import String, BigInteger, DateTime, ForeignKey, func 
 from sqlalchemy.orm import Mapped, mapped_column
 from datetime import datetime
-from app.database.engine import Base
+from src.app.database.engine import Base
 
 class User(Base): 
     __tablename__ = "users"

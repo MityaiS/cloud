@@ -1,7 +1,7 @@
 from pydantic_settings import SettingsConfigDict 
 from pydantic import BaseModel, Field 
 from datetime import datetime 
-from app.schemas.quota import QuotaShort
+from src.app.schemas.quota import QuotaShort
 
 class UserUpdateQuota(BaseModel): 
     limit_bytes:int = Field(..., gt=0)

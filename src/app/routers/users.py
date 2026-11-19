@@ -1,11 +1,11 @@
 from fastapi import APIRouter, Depends
 
-from app.schemas.quota import QuotaResponse 
-from app.schemas.user import UserResponse
-from app.database.engine import SessionDep 
-from app.services.dependencies import CurrentUser
+from src.app.schemas.quota import QuotaResponse 
+from src.app.schemas.user import UserResponse
+from src.app.database.engine import SessionDep 
+from src.app.services.dependencies import CurrentUser
 
-from app.repositories.quota import QuotaRepository
+from src.app.repositories.quota import QuotaRepository
 
 router = APIRouter(
     prefix="/users", 

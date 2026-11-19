@@ -1,6 +1,6 @@
 from sqlalchemy.ext.asyncio import AsyncSession 
 from sqlalchemy import select, func
-from app.database.models import File 
+from src.app.database.models import File 
 
 class FileRepository:
     def __init__(self, db:AsyncSession):

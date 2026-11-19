@@ -1,11 +1,11 @@
 from fastapi import Depends, HTTPException
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from jose import JWTError
-from app.database.engine import SessionDep
-from app.repositories.user import UserRepository
-from app.services.security import decode_access_token
+from src.app.database.engine import SessionDep
+from src.app.repositories.user import UserRepository
+from src.app.services.security import decode_access_token
 from typing import Annotated
-from app.database.models import User
+from src.app.database.models import User
 
 security = HTTPBearer()
 

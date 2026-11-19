@@ -1,10 +1,11 @@
 from contextlib import asynccontextmanager 
 from fastapi import FastAPI 
 
-from app.routers import admin, auth, files, users
-from app.services.storage import MinIOService
-from app.logger import logger 
-from app.database.engine import engine, Base
+from src.app.routers import users
+from src.app.services.storage import MinIOService
+from src.app.logger import logger 
+from src.app.database.engine import engine, Base
+from src.app.routers import admin, auth, files
 
 @asynccontextmanager
 async def lifespan(app:FastAPI): 

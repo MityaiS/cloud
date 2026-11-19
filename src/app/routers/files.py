@@ -1,12 +1,12 @@
 import uuid
 from fastapi import APIRouter, HTTPException, Depends, UploadFile, File as FastAPIFile
-from app.database.engine import SessionDep
-from app.services.dependencies import get_current_user
-from app.repositories.file import FileRepository
-from app.repositories.quota import QuotaRepository
-from app.services.quota import QuotaService
-from app.services.storage import MinIOService
-from app.schemas.file import FileResponse, FileUploadResponse
+from src.app.database.engine import SessionDep
+from src.app.services.dependencies import get_current_user
+from src.app.repositories.file import FileRepository
+from src.app.repositories.quota import QuotaRepository
+from src.app.services.quota import QuotaService
+from src.app.services.storage import MinIOService
+from src.app.schemas.file import FileResponse, FileUploadResponse
 
 router = APIRouter(prefix="/files", tags=["Files"])
 storage = MinIOService()

@@ -1,9 +1,9 @@
 from fastapi import APIRouter, HTTPException
-from app.database.engine import SessionDep
-from app.repositories.user import UserRepository 
-from app.repositories.quota import QuotaRepository 
-from app.schemas.auth import UserRegister, UserLogin, Token
-from app.services.security import hash_password, verify_password, create_access_token
+from src.app.database.engine import SessionDep
+from src.app.repositories.user import UserRepository 
+from src.app.repositories.quota import QuotaRepository 
+from src.app.schemas.auth import UserRegister, UserLogin, Token
+from src.app.services.security import hash_password, verify_password, create_access_token
 
 router = APIRouter(
     prefix='/auth', 

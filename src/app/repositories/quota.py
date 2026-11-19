@@ -1,6 +1,6 @@
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, update
-from app.database.models import Quota
+from src.app.database.models import Quota
 
 class QuotaRepository:
     def __init__(self, db:AsyncSession):

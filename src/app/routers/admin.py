@@ -1,14 +1,14 @@
 from fastapi import APIRouter, Depends, HTTPException
 
-from app.database.engine import SessionDep
+from src.app.database.engine import SessionDep
 
-from app.repositories.user import UserRepository
-from app.repositories.quota import QuotaRepository
+from src.app.repositories.user import UserRepository
+from src.app.repositories.quota import QuotaRepository
 
-from app.schemas.user import UserResponse
-from app.schemas.admin import UserUpdateQuota
+from src.app.schemas.user import UserResponse
+from src.app.schemas.admin import UserUpdateQuota
 
-from app.services.dependencies import get_current_admin
+from src.app.services.dependencies import get_current_admin
 
 router = APIRouter(
     prefix="/admin",
