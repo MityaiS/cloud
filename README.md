@@ -1,6 +1,6 @@
 
 # CloudStorage
-> Облачное хранилище для частного использования. Полный контроль над данными.  
+> Облачное хранилище для частного использования
 
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
@@ -20,6 +20,7 @@
 ## Стек 
 - **Backend:** Python 3.13, FastAPI, SQLAlchemy 2.0 (async)
 - **База данных:** PostgreSQL 15
+- **Контроль версий БД**: Alembic
 - **Хранилище:** MinIO (S3)
 - **Reverse proxy:** Nginx
 - **Аутентификация:** JWT, bcrypt
@@ -28,12 +29,14 @@
 ## Структура проекта  
 
 ```
-app/ 
-├── database/      # подключение к БД
-├── repositories/  # запросы sql для работы с БД
-├── routers/       # эндпоинты
-├── schemas/       # схемы валидации данных
-└── services/      # бизнес-логика, MinIO, JWT
+src
+├──migrations/...
+└──app/ 
+    ├── database/      # подключение к БД
+    ├── repositories/  # запросы sql для работы с БД
+    ├── routers/       # эндпоинты
+    ├── schemas/       # схемы валидации данных
+    └── services/      # бизнес-логика, MinIO, JWT
 ```
 
 #### Значения по умолчанию (.env.example)
@@ -118,5 +121,5 @@ docker compose exec db psql -U postgres -d cloud_pj
 ✅ Загрузка в MinIO  
 ✅ Квоты  
 ✅ Reverse proxy (Nginx)  
+✅ Alembic-миграции  
 ❌ Тесты  
-❌ Alembic-миграции  
