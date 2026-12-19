@@ -8,7 +8,7 @@ COPY src/. .
 COPY config.py .
 
 
-COPY docker/ .
+COPY docker/entrypoint-alembic.sh .
 RUN chmod +x docker/entrypoint-alembic.sh
 
 
