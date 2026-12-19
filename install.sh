@@ -3,7 +3,7 @@ set -euo pipefail
 
 ## Подготовка|Настройки к запуску install.sh
 # ==================== Настройки ====================
-APP_DIR="${APP_DIR:-$HOME/cloud-storage}"
+APP_DIR="${APP_DIR:-$./cloud-storage}"
 REPO_URL="https://github.com/MityaiS/cloud.git"
 SSH_PORT="${SSH_PORT:-2222}"
 
