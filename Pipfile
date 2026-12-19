@@ -14,6 +14,9 @@ passlib = {extras = ["bcrypt"], version = "*"}
 python-jose = "*"
 pydantic = {extras = ["email-validator"], version = "*"}
 sqlalchemy = {extras = ["asyncio"], version = "*"}
+pytest = "*"
+pytest-cov = "*"
+alembic = "*"
 
 [dev-packages]
 
