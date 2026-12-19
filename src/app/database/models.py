@@ -2,17 +2,8 @@ from sqlalchemy import String, BigInteger, DateTime, ForeignKey, func, MetaData
 from sqlalchemy.orm import Mapped, mapped_column, DeclarativeBase
 from datetime import datetime
 
-
-convention = {
-    'ix':'ix_%(table_name)s_%(all_column_names)s', 
-    'uq':'uq_%(table_name)s_%(all_column_names)s', 
-    'fk':'fk_%(table_name)s_%(all_column_names)s_%(referred_table_name)s', 
-    'pk':'pk_%(table_name)s'
-}
-
 class Base(DeclarativeBase): 
-    metadata=MetaData(naming_convention=convention)
-
+    pass
 
 class User(Base): 
     __tablename__ = "users"
