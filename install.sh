@@ -156,7 +156,7 @@ log "Логи контейнера [backend]:"
 sudo docker compose logs --tail 6 backend
 echo ""
 log "Логи контейнера [db]:"
-sudo docker compose logs --tail 6 db
+sudo docker compose logs --tail 6 prod_db
 echo ""
 log "Логи контейнера [minio]:"
 sudo docker compose logs --tail 6 minio
