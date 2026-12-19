@@ -1,5 +1,5 @@
 services: 
-  db:
+  prod_db:
     image: postgres:15
     container_name: cloud_db
     environment: 
@@ -45,15 +45,13 @@ services:
   backend:
     build: .
     env_file: .env 
+    volumes: 
+      - .:/src
     expose: 
       - "8000"
     depends_on: 
-      db: 
+      prod_db: 
         condition: service_healthy
       minio: 
         condition: service_healthy
     restart: unless-stopped
-
-volumes:
-  postgres_data: 
-  minio_data:
