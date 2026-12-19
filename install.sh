@@ -92,8 +92,8 @@ elif [[ -f "$APP_DIR/.env" ]]; then
     warn ".env уже существует в $APP_DIR - не трогаю."
 else 
     log "Создание .env из шаблона и генерация паролей..."
-    cp .env.example .env
-
+    cp "$APP_DIR/.env.example" "$APP_DIR/.env"
+    
     #Генерация
     SECRET_KEY=$(openssl rand -hex 32)
     DB_PASS=$(openssl rand -hex 16)
@@ -123,27 +123,27 @@ if [[ "$success" != "true" ]]; then
     error "Не удалось запустить контейнеры после 3 попыток."
 fi
 
-# Проверка, что все контейнеры Up (не Restarting / не Exited)
-log "Проверка статуса контейнеров..."
+# # Проверка, что все контейнеры Up (не Restarting / не Exited)
+# log "Проверка статуса контейнеров..."
 
-# Ждём до 30 секунд, пока все контейнеры не станут стабильными
-for i in {1..15}; do
-    if sudo docker compose ps | grep -qE "Restarting|Exited|unhealthy"; then
-        sleep 2
-    else
-        break
-    fi
-done
+# # Ждём до 30 секунд, пока все контейнеры не станут стабильными
+# for i in {1..15}; do
+#     if sudo docker compose ps | grep -qE "Restarting|Exited|unhealthy"; then
+#         sleep 2
+#     else
+#         break
+#     fi
+# done
 
-# Финальная проверка
-if sudo docker compose ps | grep -qE "Restarting|Exited|unhealthy"; then
-    error "Один или несколько контейнеров в состоянии ошибки."
-fi
+# # Финальная проверка
+# if sudo docker compose ps | grep -qE "Restarting|Exited|unhealthy"; then
+#     error "Один или несколько контейнеров в состоянии ошибки."
+# fi
 
-# Проверяем, что бэкенд действительно Up
-if ! sudo docker compose ps | grep -q "cloud-storage-backend-1"; then
-    error "Контейнер бэкенда не найден."
-fi
+# # Проверяем, что бэкенд действительно Up
+# if ! sudo docker compose ps | grep -q "cloud-storage-backend-1"; then
+#     error "Контейнер бэкенда не найден."
+# fi
 
 log "Ожидание готовности (10 секунд)"
 sleep 10

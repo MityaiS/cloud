@@ -1,14 +1,12 @@
-#!/usr/bin/env bash
+#!/usr/bin/env bash 
 
-set -e
-
-cd /app/cloud-storage
+set -e 
 
 if [ "${SKIP_MIGRATIONS}" = "true" ]; then 
-    echo "Пропускаю автоматическую миграцию (SKIP_MIGRATIONS=true)"
+    echo "Пропускаю автоматическую миграцию (SKIP_MIGRATIONS=true)" 
 else 
-    echo "Выполнение миграции..."
-    alembic -c / upgrade head 
-fi
+    echo "Выполнение миграции..." 
+    alembic -c /app/alembic.ini upgrade head 
+fi 
 
 exec "$@"
