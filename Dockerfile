@@ -8,9 +8,9 @@ COPY src/. .
 COPY config.py .
 
 
-COPY docker/entrypoint-alembic.sh /entrypoint.sh
+COPY docker/ .
 RUN chmod +x docker/entrypoint.sh
 
 
-ENTRYPOINT [ "docker/entrypoint.sh" ]
+ENTRYPOINT [ "entrypoint.sh" ]
 CMD ["uvicorn", "src.app.main:app", "--host", "0.0.0.0", "--port", "8000"]
