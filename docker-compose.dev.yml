@@ -6,7 +6,7 @@ services:
       - SKIP_MIGRATIONS = true
     command: uvicorn src.app.main:app --reload 
     volumes: 
-      - .:/app
+      - .:/src
     expose: 
       - "8000"
     depends_on: 

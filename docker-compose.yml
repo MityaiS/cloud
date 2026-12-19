@@ -55,3 +55,7 @@ services:
       minio: 
         condition: service_healthy
     restart: unless-stopped
+
+volumes: 
+  postgres_data: 
+  minio_data:

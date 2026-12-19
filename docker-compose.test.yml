@@ -25,3 +25,5 @@ services:
       test_db: 
         condition: service_healthy
 
+volumes: 
+  pg_test_data:
