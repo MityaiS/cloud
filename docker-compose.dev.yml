@@ -1,0 +1,17 @@
+services:
+  backend:
+    build: .
+    env_file: .env.dev
+    environment: 
+      - SKIP_MIGRATIONS = true
+    command: uvicorn src.app.main:app --reload 
+    volumes: 
+      - .:/app
+    expose: 
+      - "8000"
+    depends_on: 
+      prod_db: 
+        condition: service_healthy
+      minio: 
+        condition: service_healthy
+    restart: unless-stopped
